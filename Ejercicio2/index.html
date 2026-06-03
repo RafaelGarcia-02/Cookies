@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba de js-cookie</title>
+    <!-- Importamos la librería js-cookie desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+</head>
+<body>
+    <h1>Gestión con js-cookie</h1>
+    
+    <div>
+        <input type="text" id="cookieName" placeholder="Nombre de la cookie">
+        <input type="text" id="cookieValue" placeholder="Valor de la cookie">
+        <input type="number" id="cookieDays" placeholder="Días (expires)" value="1">
+    </div>
+    <br>
+    <div>
+        <button onclick="crear()">Crear con js-cookie</button>
+        <button onclick="consultar()">Consultar con js-cookie</button>
+        <button onclick="eliminar()">Eliminar con js-cookie</button>
+    </div>
+
+    <h3>Estado / Consola de Cookies:</h3>
+    <textarea id="output" rows="6" cols="50" readonly></textarea>
+
+    <script>
+        const txtName = document.getElementById('cookieName');
+        const txtValue = document.getElementById('cookieValue');
+        const txtDays = document.getElementById('cookieDays');
+        const txtOutput = document.getElementById('output');
+
+        function actualizarEstado(mensaje) {
+            txtOutput.value = `${mensaje}\nCookies actuales: ${document.cookie}`;
+        }
+
+        function crear() {
+            // js-cookie permite configurar propiedades pasando un objeto como tercer argumento
+            Cookies.set(txtName.value, txtValue.value, { 
+                expires: parseInt(txtDays.value), 
+                path: '/' 
+            });
+            actualizarEstado(`Librería: Cookie [${txtName.value}] creada.`);
+        }
+
+        function consultar() {
+            let valor = Cookies.get(txtName.value);
+            if (valor !== undefined) {
+                actualizarEstado(`Librería: La cookie [${txtName.value}] vale: ${valor}`);
+            } else {
+                actualizarEstado(`Librería: La cookie [${txtName.value}] no existe.`);
+            }
+        }
+
+        function eliminar() {
+            Cookies.remove(txtName.value, { path: '/' });
+            actualizarEstado(`Librería: Cookie [${txtName.value}] eliminada.`);
+        }
+    </script>
+</body>
+</html>

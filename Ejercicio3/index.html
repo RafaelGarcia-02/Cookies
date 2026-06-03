@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Probando sistemas de almacenamiento</title>
+    <style>
+        .small-container { max-width: 500px; margin: 20px auto; font-family: sans-serif; }
+        ul { list-style-type: disc; padding-left: 20px; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="small-container">
+        <h1>Probando sistemas de almacenamiento</h1>
+        
+        <form id="taskForm">
+            <input id="item" type="text" placeholder="New" required>
+        </form>
+        
+        <h2>Elementos</h2>
+        <ul id="listaElementos"></ul>
+        
+        <button id="btnLimpiar">Limpiar todo</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('taskForm');
+        const inputItem = document.getElementById('item');
+        const listaUI = document.getElementById('listaElementos');
+        const btnLimpiar = document.getElementById('btnLimpiar');
+
+        // Intentamos cargar los elementos ya existentes en localStorage, si no hay, iniciamos array vacío
+        let tareas = JSON.parse(localStorage.getItem('mis_tareas')) || [];
+
+        // Función para renderizar los elementos en el HTML
+        function pintarTareas() {
+            listaUI.innerHTML = ""; // Vaciamos la lista antes de volver a pintar
+            tareas.forEach(tarea => {
+                const li = document.createElement('li');
+                li.textContent = tarea.valor;
+                listaUI.appendChild(li);
+            });
+        }
+
+        // Evento cuando se envía el formulario (presionar Enter en el input)
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Evitamos que la página se recargue por el formulario
+
+            // Creamos el objeto JSON con ID aleatorio
+            const nuevaTarea = {
+                id: Math.floor(Math.random() * 1000000), // Número aleatorio
+                valor: inputItem.value.trim()
+            };
+
+            // Añadimos al array, guardamos en localStorage y pintamos
+            tareas.push(nuevaTarea);
+            localStorage.setItem('mis_tareas', JSON.stringify(tareas));
+            pintarTareas();
+
+            form.reset(); // Limpiamos el input
+        });
+
+        // Evento para limpiar todo el almacenamiento
+        btnLimpiar.addEventListener('click', function() {
+            tareas = [];
+            localStorage.removeItem('mis_tareas');
+            pintarTareas();
+        });
+
+        // Al cargar la página por primera vez, pintamos lo que estuviera guardado
+        pintarTareas();
+    </script>
+</body>
+</html>

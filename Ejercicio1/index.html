@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba de Cookies Manuales</title>
+    <script src="cookies.js"></script>
+</head>
+<body>
+    <h1>Gestión de Cookies Manual</h1>
+    
+    <div>
+        <input type="text" id="cookieName" placeholder="Nombre de la cookie">
+        <input type="text" id="cookieValue" placeholder="Valor de la cookie">
+        <input type="number" id="cookieDays" placeholder="Días de expiración" value="1">
+    </div>
+    <br>
+    <div>
+        <button onclick="crear()">Crear Cookie</button>
+        <button onclick="consultar()">Consultar Cookie</button>
+        <button onclick="eliminar()">Eliminar Cookie</button>
+    </div>
+
+    <h3>Estado / Consola de Cookies:</h3>
+    <textarea id="output" rows="6" cols="50" readonly></textarea>
+
+    <script>
+        const txtName = document.getElementById('cookieName');
+        const txtValue = document.getElementById('cookieValue');
+        const txtDays = document.getElementById('cookieDays');
+        const txtOutput = document.getElementById('output');
+
+        function actualizarEstado(mensaje) {
+            txtOutput.value = `${mensaje}\nCookies actuales: ${document.cookie}`;
+        }
+
+        function crear() {
+            setCookie(txtName.value, txtValue.value, parseInt(txtDays.value));
+            actualizarEstado(`Cookie [${txtName.value}] creada.`);
+        }
+
+        function consultar() {
+            let valor = getCookie(txtName.value);
+            if (valor) {
+                actualizarEstado(`Resultado: La cookie [${txtName.value}] vale: ${valor}`);
+            } else {
+                actualizarEstado(`Resultado: La cookie [${txtName.value}] no existe.`);
+            }
+        }
+
+        function eliminar() {
+            removeCookie(txtName.value);
+            actualizarEstado(`Cookie [${txtName.value}] eliminada.`);
+        }
+    </script>
+</body>
+</html>
